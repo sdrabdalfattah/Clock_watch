@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orange Clock Wallpaper</title>
+<style>
+:root{--o:#ff8c42;--k:#0c0c0c;box-sizing:border-box}
+html,body{height:100%;margin:0;background:radial-gradient(120% 90% at 50% 65%,#ffa05c 0,#ff8c42 55%,#ea7a30 100%);font-family:system-ui,sans-serif;overflow:hidden}
+.tw{position:absolute;inset:0 0 auto 0;height:34%}
+.top{position:absolute;inset:0;color:#111;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 0}
+
+
+.d{font-size:76px;font-weight:200;color:#fff;line-height:1}
+.m{font-size:22px;font-weight:800;letter-spacing:1px;margin:6px 0 10px}
+.info{font-size:17px;line-height:1.35;max-width:64%}
+.day{position:absolute;right:18px;top:calc(env(safe-area-inset-top,0px) + 50px);text-align:right;font-weight:200;font-size:36px;letter-spacing:1px}
+.day i{display:block;font-family:Georgia,serif;font-size:28px;color:#111}
+.day small{display:block;font:600 13px system-ui;margin-top:6px}
+.dial{position:absolute;left:50%;top:67%;width:82vmin;max-width:360px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+background:radial-gradient(circle at 50% 28%,#ee7d2c 0,#f68b3f 45%,#ffa464 100%);box-shadow:inset 0 24px 36px -8px rgba(90,30,0,.6),inset 0 -16px 28px -6px rgba(255,255,255,.5),inset 0 0 0 1px rgba(120,50,0,.2),0 1px 0 rgba(255,255,255,.35)}
+.dial::before{content:"";position:absolute;inset:-9%;border-radius:50%;z-index:-1;filter:blur(3px);background:radial-gradient(circle closest-side,transparent 80%,rgba(110,40,0,.32) 85%,rgba(255,200,150,.4) 93%,transparent 100%)}
+.n{position:absolute;color:#111;font-weight:800;transform:translate(-50%,-50%);text-shadow:0 1px 0 rgba(255,255,255,.3),0 2px 3px rgba(90,30,0,.25)}
+.hand{position:absolute;left:50%;top:50%;background:#fff;border-radius:6px;transform-origin:50% 100%;box-shadow:0 3px 5px rgba(60,20,0,.55),0 1px 1px rgba(0,0,0,.4)}
+.pin{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#111;border:2px solid #fff}
+.date{position:absolute;left:50%;top:34%;transform:translateX(-50%);color:#111;font-size:18px;white-space:nowrap}
+.wd{position:absolute;left:50%;top:60%;transform:translateX(-50%) rotate(-8deg);color:#111;font-size:15px}
+.dock{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;justify-content:center;gap:12px}
+.dock b{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#3a3a3a,#0a0a0a 70%);color:var(--o);display:grid;place-items:center;font-size:18px;box-shadow:inset 0 1px 1px #ffffff40,0 4px 8px rgba(60,20,0,.5),0 1px 2px rgba(0,0,0,.5)}
+</style></head><body>
+<div class="tw"><div class="top">
+ <div class="d" id="dd">01</div><div class="m" id="mm">JUNE</div>
+ <div class="info" id="info"></div>
+ <div class="day"><span id="wk">SUNDAY</span><i id="per">Evening</i><small id="bat">Battery</small></div>
+</div>
+</div>
+<div class="dial" id="dial">
+ <div class="date" id="date"></div>
+ <div class="hand" id="h" style="width:9px;height:32%;margin-left:-4.5px;top:18%"></div>
+ <div class="hand" id="mi" style="width:7px;height:42%;margin-left:-3.5px;top:8%"></div>
+ <div class="hand" id="sc" style="width:2.5px;height:44%;margin-left:-1.25px;top:6%;background:#111;border-radius:2px;box-shadow:0 2px 4px rgba(60,20,0,.5)"><i style="position:absolute;left:50%;bottom:-14%;width:100%;height:14%;margin-left:-50%;background:#111;border-radius:2px"></i></div>
+<div class="pin"></div>
+</div>
+<script>
+const dial=document.getElementById('dial'),sz=[1,2,3,4,5,6,7,8,9,10,11,12];
+sz.forEach(n=>{const a=n*30*Math.PI/180,big=n%3==0,e=document.createElement('div');
+ e.className='n';e.textContent=n;e.style.left=50+Math.sin(a)*(big?36:41)+'%';e.style.top=50-Math.cos(a)*(big?36:41)+'%';
+ e.style.fontSize=big?'44px':'16px';dial.appendChild(e)});
+const M=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'],
+W=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let batt='--';
+try{navigator.getBattery().then(b=>{const u=()=>batt=Math.round(b.level*100)+'%';u();b.onlevelchange=u})}catch(e){}
+function tick(){
+ const t=new Date(),h=t.getHours(),m=t.getMinutes(),s=t.getSeconds();
+ document.getElementById('h').style.transform=`rotate(${(h%12)*30+m/2}deg)`;
+ document.getElementById('mi').style.transform=`rotate(${m*6+s/10}deg)`;
+ document.getElementById('sc').style.transform=`rotate(${(s+t.getMilliseconds()/1000)*6}deg)`;
+ const p=String(t.getDate()).padStart(2,'0');
+ document.getElementById('dd').textContent=p;
+ document.getElementById('mm').textContent=M[t.getMonth()];
+ document.getElementById('wk').textContent=W[t.getDay()].toUpperCase();
+ document.getElementById('per').textContent=h<12?'Morning':h<17?'Afternoon':h<21?'Evening':'Night';
+ document.getElementById('date').textContent=`${t.getDate()} ${M[t.getMonth()].slice(0,3).toLowerCase().replace(/^./,c=>c.toUpperCase())} ${t.getFullYear()}`;
+ const hh=h%12||12,tm=`${String(hh).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} ${h<12?'AM':'PM'}`;
+ document.getElementById('info').innerHTML=`The Time Right Now ${tm}<br>The Battery Level Is ${batt}`;
+ document.getElementById('bat').textContent='Battery '+batt;
+}
+let last=-1,ang=0;
+tick();setInterval(tick,40);
+</script></body></html>
